@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hexiege/i18n/i18n.dart';
 import 'package:hexiege/solo/catalog.dart';
+import 'package:hexiege/store/unseal_screen.dart';
 import 'package:hexiege/ui/solo_screen.dart';
 import 'package:hexiege/ui/stage_list_screen.dart';
 import 'package:hexiege/ui/theme/hex_theme.dart';
@@ -74,5 +75,29 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Seguí la historia'), findsNothing);
+  });
+
+  testWidgets('el festejo del sello roto se salta con un toque y cierra con el botón', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: HexTheme.light.toThemeData(Skin.box),
+        home: Builder(
+          builder: (context) => TextButton(onPressed: () => showStoryUnsealed(context), child: const Text('abrir')),
+        ),
+      ),
+    );
+    await tester.tap(find.text('abrir'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(UnsealScreen), findsOneWidget);
+    await tester.tapAt(const Offset(200, 100)); // salta al final
+    await tester.pump();
+    await tester.ensureVisible(find.text('Seguir el camino'));
+    await tester.tap(find.text('Seguir el camino'));
+    await tester.pumpAndSettle();
+    expect(find.byType(UnsealScreen), findsNothing);
   });
 }

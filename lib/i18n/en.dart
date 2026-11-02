@@ -2193,4 +2193,7 @@ const en = <String, String>{
   'credits.tbc': 'To be continued…',
   'credits.next': 'The fire beneath the mist',
   'credits.tap': 'Tap to continue',
+  'store.unsealed': 'The seal is broken',
+  'store.unsealedHint': 'Acts II to IV open up as you progress through each campaign. The Seal awaits at the end of both.',
+  'store.unsealedGo': 'Walk the path',
 };

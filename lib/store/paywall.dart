@@ -4,19 +4,21 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../i18n/i18n.dart';
-import '../ui/fx/sfx.dart';
 import '../ui/theme/hex_theme.dart';
 import '../ui/theme/settings.dart';
 import '../ui/theme/ui_style.dart';
 import '../ui/widgets/skin_kit.dart';
 import 'purchases.dart';
+import 'unseal_screen.dart';
 
 /// Hoja de desbloqueo de la historia. Devuelve true si quedó desbloqueada.
 Future<bool> showPaywall(BuildContext context) async {
   if (AppSettings.instance.storyUnlocked) return true;
   Purchases.instance.init();
   await showSkinSheet<void>(context, title: tr('store.title'), builder: (ctx) => const _Paywall());
-  return AppSettings.instance.storyUnlocked;
+  final unlocked = AppSettings.instance.storyUnlocked;
+  if (unlocked && context.mounted) await showStoryUnsealed(context);
+  return unlocked;
 }
 
 class _Paywall extends StatefulWidget {
@@ -40,11 +42,9 @@ class _PaywallState extends State<_Paywall> {
         final p = Purchases.instance;
         final owned = AppSettings.instance.storyUnlocked;
         if (owned && !_closing) {
-          // Compra confirmada: festejo breve y se cierra.
+          // Compra confirmada: se cierra y sigue el festejo del sello roto.
           _closing = true;
-          SoundBoard.instance.play(Sfx.victory);
-          Haptics.heavy();
-          Future.delayed(const Duration(milliseconds: 1400), () {
+          Future.delayed(const Duration(milliseconds: 300), () {
             if (context.mounted) Navigator.of(context).maybePop();
           });
         }

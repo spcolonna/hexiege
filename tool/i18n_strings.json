@@ -13150,5 +13150,23 @@
   "en": "Tap to continue",
   "zh": "点击继续",
   "ja": "タップで続ける"
+ },
+ "store.unsealed": {
+  "es": "El sello se rompió",
+  "en": "The seal is broken",
+  "zh": "封印已破",
+  "ja": "封印が解けた"
+ },
+ "store.unsealedHint": {
+  "es": "Los Actos II a IV se abren a medida que avanzás en cada campaña. El Sello espera al final de las dos.",
+  "en": "Acts II to IV open up as you progress through each campaign. The Seal awaits at the end of both.",
+  "zh": "第二至第四幕会随着你在各战役中的推进逐步开启。封印在两条战役的终点等你。",
+  "ja": "第二幕から第四幕は、各キャンペーンを進めるごとに開かれる。封印は両方の最後で待っている。"
+ },
+ "store.unsealedGo": {
+  "es": "Seguir el camino",
+  "en": "Walk the path",
+  "zh": "踏上前路",
+  "ja": "道を進む"
  }
 }

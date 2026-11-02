@@ -2193,4 +2193,7 @@ const es = <String, String>{
   'credits.tbc': 'Continuará…',
   'credits.next': 'El fuego bajo la niebla',
   'credits.tap': 'Tocá para seguir',
+  'store.unsealed': 'El sello se rompió',
+  'store.unsealedHint': 'Los Actos II a IV se abren a medida que avanzás en cada campaña. El Sello espera al final de las dos.',
+  'store.unsealedGo': 'Seguir el camino',
 };

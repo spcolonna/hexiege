@@ -2193,4 +2193,7 @@ const ja = <String, String>{
   'credits.tbc': 'つづく……',
   'credits.next': '霧の下の火',
   'credits.tap': 'タップで続ける',
+  'store.unsealed': '封印が解けた',
+  'store.unsealedHint': '第二幕から第四幕は、各キャンペーンを進めるごとに開かれる。封印は両方の最後で待っている。',
+  'store.unsealedGo': '道を進む',
 };

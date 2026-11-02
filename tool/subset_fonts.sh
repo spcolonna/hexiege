@@ -5,7 +5,7 @@
 set -euo pipefail
 SRC=${1:?carpeta con los .ttf originales}
 cd "$(dirname "$0")/.."
-KANJI=$(grep -rhoP "[\x{3400}-\x{9FFF}]" lib/ui lib/match lib/engine lib/solo | sort -u | tr -d '\n')
+KANJI=$(grep -rhoP "[\x{3400}-\x{9FFF}]" lib/ui lib/match lib/engine lib/solo lib/store | sort -u | tr -d '\n')
 for f in "$SRC"/*.ttf; do
   pyftsubset "$f" \
     --unicodes="U+0020-024F,U+2000-206F,U+20AC,U+2190-2193,U+2022,U+00D7,U+30FB,U+300C-300D" \

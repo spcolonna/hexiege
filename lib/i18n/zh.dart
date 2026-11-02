@@ -2193,4 +2193,7 @@ const zh = <String, String>{
   'credits.tbc': '未完待续……',
   'credits.next': '雾下之火',
   'credits.tap': '点击继续',
+  'store.unsealed': '封印已破',
+  'store.unsealedHint': '第二至第四幕会随着你在各战役中的推进逐步开启。封印在两条战役的终点等你。',
+  'store.unsealedGo': '踏上前路',
 };
