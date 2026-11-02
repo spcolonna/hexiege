@@ -35,6 +35,7 @@ class Avatars {
     AvatarDef('acolyte', Faction.shaolin),
     AvatarDef('guard', Faction.ninja),
     AvatarDef('kunoichi', Faction.ninja),
+    AvatarDef('gon', Faction.shaolin),
   ];
 
   static AvatarDef? byId(String id) {

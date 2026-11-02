@@ -40,7 +40,7 @@ enum Who {
     aya => 'fan',
     mei => 'abbess',
     tao => 'drunken',
-    gon => 'staff',
+    gon => 'gon',
     kuro => 'jonin',
     jubei => 'ronin',
     fox => 'kitsune',
