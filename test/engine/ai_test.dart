@@ -92,4 +92,19 @@ void main() {
       }
     }
   });
+
+  test('la IA no pone el Líder siempre en el mismo turno de la apertura', () {
+    final turns = <int>{};
+    for (var seed = 0; seed < 40; seed++) {
+      final g = GameState(Faction.shaolin, Faction.ninja);
+      while (!g.leaderPlaced(0)) {
+        final turn = g.turnsTaken[0] + 1;
+        g.play(AiPlayer(AiLevel.easy, seed: seed * 10 + turn).chooseTurn(g));
+        if (g.leaderPlaced(0)) turns.add(turn);
+        if (!g.isOver) g.play(AiPlayer(AiLevel.novice, seed: seed).chooseTurn(g));
+      }
+    }
+    expect(turns.length, greaterThanOrEqualTo(3));
+    expect(turns.every((t) => t <= leaderDeadlineTurn), isTrue);
+  });
 }

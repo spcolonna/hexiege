@@ -85,6 +85,11 @@ class _Timeout implements Exception {}
 /// partidas se estanquen en idas y vueltas.
 const double _repeatPenalty = 12;
 
+/// Probabilidad de poner el Líder en cada turno propio de la apertura (antes
+/// del obligatorio), si todavía no está: ~25% en el 1.º, 35% en el 2.º, 25% en
+/// el 3.º y el resto en el 4.º. Sin esto la evaluación lo pone siempre en el 2.º.
+const _leaderChance = [0.25, 0.47, 0.62];
+
 /// IA: genera turnos candidatos (una acción: principal o habilidad).
 /// - Aprendiz / Fácil: codiciosa con ruido.
 /// - Normal: minimax a 2 capas (mi turno + mejor respuesta rival).
@@ -95,6 +100,10 @@ class AiPlayer {
 
   /// Si es false, nunca usa la habilidad de facción (útil para medir su impacto).
   final bool useAbilities;
+
+  /// Sortea en qué turno de la apertura pone el Líder (ver [_leaderChance]).
+  /// En false lo decide solo la evaluación (siempre igual).
+  final bool varyOpening;
   final Random _rng;
 
   /// Profundidad completada en la última búsqueda (diagnóstico / tests).
@@ -107,15 +116,16 @@ class AiPlayer {
   late Stopwatch _clock;
   late int _deadlineMs;
 
-  AiPlayer(this.level, {int? seed, this.useAbilities = true, Map<String, int>? seen})
+  AiPlayer(this.level, {int? seed, this.useAbilities = true, this.varyOpening = true, Map<String, int>? seen})
     : _rng = Random(seed),
       seen = seen ?? {};
 
   /// La acción del turno (lista de 0 o 1). Vacía = no hay jugadas: [GameState.pass].
   List<AiAction> chooseTurn(GameState g) {
     final me = g.current;
-    final candidates = _candidateTurns(g, abilityBeam: _abilityBeam);
+    var candidates = _candidateTurns(g, abilityBeam: _abilityBeam);
     if (candidates.isEmpty) return const [];
+    if (varyOpening) candidates = _openingPlan(g, candidates);
 
     for (final c in candidates) {
       if (c.state.winner == me) return c.actions;
@@ -129,6 +139,17 @@ class AiPlayer {
     final key = chosen.state.board.key;
     seen[key] = (seen[key] ?? 0) + 1;
     return chosen.actions;
+  }
+
+  /// En la apertura, deja solo las jugadas que ponen el Líder o solo las que
+  /// no, según el sorteo del turno. Si el sorteo deja la lista vacía, no filtra.
+  List<_Candidate> _openingPlan(GameState g, List<_Candidate> candidates) {
+    final t = g.turnsTaken[g.current];
+    if (g.leaderPlaced(g.current) || g.mustPlaceLeader || t >= _leaderChance.length) return candidates;
+    final now = _rng.nextDouble() < _leaderChance[t];
+    bool placesLeader(_Candidate c) => c.actions.any((a) => a is PlaceAction && a.type.isLeader);
+    final kept = candidates.where((c) => placesLeader(c) == now).toList();
+    return kept.isEmpty ? candidates : kept;
   }
 
   _Candidate _pick(List<_Candidate> candidates, int me) {
