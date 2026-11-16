@@ -2196,4 +2196,5 @@ const zh = <String, String>{
   'store.unsealed': '封印已破',
   'store.unsealedHint': '第二至第四幕会随着你在各战役中的推进逐步开启。封印在两条战役的终点等你。',
   'store.unsealedGo': '踏上前路',
+  'store.menuSub': '第二至第四幕与真正的结局。一次付费，无广告。',
 };

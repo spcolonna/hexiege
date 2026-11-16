@@ -6,6 +6,7 @@ import '../config.dart';
 import '../codex/gifts.dart';
 import '../engine/pieces.dart';
 import '../i18n/i18n.dart';
+import '../store/purchases.dart';
 import 'piece_chip.dart';
 import 'theme/hex_theme.dart';
 import 'theme/settings.dart';
@@ -26,6 +27,9 @@ class MenuModel {
   final VoidCallback rules;
   final VoidCallback gallery;
   final VoidCallback settings;
+
+  /// Abre la compra de la historia completa.
+  final VoidCallback store;
   final VoidCallback rename;
   final ValueChanged<Faction> setFaction;
 
@@ -42,6 +46,7 @@ class MenuModel {
     required this.rules,
     required this.gallery,
     required this.settings,
+    required this.store,
     required this.rename,
     required this.setFaction,
     required this.soloDone,
@@ -317,6 +322,7 @@ class BoxMenu extends StatelessWidget {
             ),
           ],
         ),
+        StoryOffer(m),
       ],
     );
   }
@@ -563,6 +569,7 @@ class EmaMenu extends StatelessWidget {
             SkinLink(label: m.galleryLabel, onPressed: m.gallery),
           ],
         ),
+        StoryOffer(m),
       ],
     );
   }
@@ -858,7 +865,37 @@ class CombMenu extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         SkinLink(label: m.galleryLabel, onPressed: m.gallery),
+        StoryOffer(m),
       ],
+    );
+  }
+}
+
+/// La compra de la historia completa, a la vista en el menú mientras no se
+/// compró. App Review no la encontraba escondida en Ajustes.
+class StoryOffer extends StatelessWidget {
+  final MenuModel m;
+  const StoryOffer(this.m, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = HexTheme.of(context);
+    return ListenableBuilder(
+      listenable: Listenable.merge([Purchases.instance, AppSettings.instance]),
+      builder: (context, _) {
+        if (AppSettings.instance.storyUnlocked) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: SkinTile(
+            key: const Key('menu-store'),
+            glyph: '物',
+            color: t.gold,
+            title: tr('store.locked', {'price': Purchases.instance.price}),
+            text: tr('store.menuSub'),
+            onTap: m.store,
+          ),
+        );
+      },
     );
   }
 }

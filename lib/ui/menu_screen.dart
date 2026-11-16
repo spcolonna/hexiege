@@ -139,6 +139,7 @@ class _MenuScreenState extends State<MenuScreen> with SingleTickerProviderStateM
       rules: _rules,
       gallery: () => Navigator.push(context, _fade(const GalleryScreen())),
       settings: _settings,
+      store: () => showPaywall(context),
       rename: _rename,
       setFaction: (f) {
         if (f == _faction) return;
@@ -254,6 +255,29 @@ class _MenuScreenState extends State<MenuScreen> with SingleTickerProviderStateM
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Comprar y restaurar (lo exige Apple) y estado de la historia. Va
+              // primero: App Review no la encontraba al final de la hoja.
+              ListenableBuilder(
+                listenable: Purchases.instance,
+                builder: (context, _) => Column(
+                  children: [
+                    if (!s.storyUnlocked) ...[
+                      SkinButton(
+                        label: tr('store.locked', {'price': Purchases.instance.price}),
+                        glyph: '物',
+                        onPressed: () => showPaywall(context),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    SkinButton(
+                      label: s.storyUnlocked ? tr('store.owned') : tr('store.restore'),
+                      glyph: '巻',
+                      onPressed: s.storyUnlocked || Purchases.instance.busy ? null : Purchases.instance.restore,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
               // Con un solo estilo abierto no hay nada que elegir.
               if (styles.length > 1) ...[
                 SkinLabel(tr('settings.uiStyle')),
@@ -328,28 +352,6 @@ class _MenuScreenState extends State<MenuScreen> with SingleTickerProviderStateM
                   },
                 ),
               const SizedBox(height: 12),
-              // Comprar y restaurar (lo exige Apple) y estado de la historia. La
-              // compra queda a mano acá para no depender de llegar a la batalla 7.
-              ListenableBuilder(
-                listenable: Purchases.instance,
-                builder: (context, _) => Column(
-                  children: [
-                    if (!s.storyUnlocked) ...[
-                      SkinButton(
-                        label: tr('store.locked', {'price': Purchases.instance.price}),
-                        glyph: '物',
-                        onPressed: () => showPaywall(context),
-                      ),
-                      const SizedBox(height: 8),
-                    ],
-                    SkinButton(
-                      label: s.storyUnlocked ? tr('store.owned') : tr('store.restore'),
-                      glyph: '巻',
-                      onPressed: s.storyUnlocked || Purchases.instance.busy ? null : Purchases.instance.restore,
-                    ),
-                  ],
-                ),
-              ),
               if (kStoryResetButton) ...[
                 const SizedBox(height: 8),
                 SkinButton(label: tr('settings.resetStory'), glyph: '始', onPressed: _confirmResetStory),

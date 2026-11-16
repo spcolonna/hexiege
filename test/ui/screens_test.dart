@@ -384,6 +384,11 @@ void main() {
           await tester.pump(const Duration(milliseconds: 400));
           expect(find.text('Hexiege'), findsOneWidget);
           expect(tester.takeException(), isNull);
+          // La compra se ve en el menú mientras no se compró (App Review).
+          expect(
+            find.byKey(const Key('menu-store')),
+            AppSettings.instance.storyUnlocked ? findsNothing : findsOneWidget,
+          );
 
           // Reglas: hoja con el marco del estilo.
           await tester.ensureVisible(find.text('Reglas'));

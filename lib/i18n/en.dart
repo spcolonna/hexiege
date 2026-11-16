@@ -2196,4 +2196,5 @@ const en = <String, String>{
   'store.unsealed': 'The seal is broken',
   'store.unsealedHint': 'Acts II to IV open up as you progress through each campaign. The Seal awaits at the end of both.',
   'store.unsealedGo': 'Walk the path',
+  'store.menuSub': 'Acts II to IV and the true ending. One payment, no ads.',
 };

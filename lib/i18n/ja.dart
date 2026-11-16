@@ -2196,4 +2196,5 @@ const ja = <String, String>{
   'store.unsealed': '封印が解けた',
   'store.unsealedHint': '第二幕から第四幕は、各キャンペーンを進めるごとに開かれる。封印は両方の最後で待っている。',
   'store.unsealedGo': '道を進む',
+  'store.menuSub': '第二幕〜第四幕と真の結末。一度の購入、広告なし。',
 };
