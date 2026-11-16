@@ -65,7 +65,7 @@ Nombre y subtítulo (máx. 30 caracteres cada uno):
 - Captura de revisión: la hoja de desbloqueo (Ajustes → «Full story · $1.99»).
 - **Imagen (opcional, PENDIENTE de subir)**: `store/iap_story.png`, 1024×1024 sin transparencia (prompt en
   `docs/prompts.md`, bloque F). Sale en códigos de oferta y, si se activa App Store Promotion, en la página.
-- Nota de revisión: `Unlocks battles 7–24 of both campaigns and the finale. Open it from Settings → "Full story". Restore purchases is right below.`
+- Nota de revisión: `Unlocks battles 7–24 of both campaigns and the finale. Open it from the "Full story" card at the bottom of the main menu, or from the top of Settings. Restore purchases is right below it in Settings.`
 - **Acuerdos, impuestos y banca**: el acuerdo de Apps de pago tiene que estar activo, si no
   StoreKit no devuelve el producto.
 
@@ -100,10 +100,13 @@ las 2 clasificaciones de §6b (tienen que existir antes en Funciones → Game Ce
 
 ```
 Hexiege is a turn-based strategy board game. No account or sign-in is needed.
-The in-app purchase "Full story" (hexiege_story, non-consumable) unlocks battles 7-24 of
-both story campaigns and the finale. To see it: Settings (gear icon in the main menu) ->
-"Full story". "Restore purchases" is the button right below it. It also appears after
-winning battle 6 of a campaign. Game Center is optional (achievements and leaderboards).
+The in-app purchase "Full story" (hexiege_story, non-consumable, USD 1.99) unlocks
+battles 7-24 of both story campaigns and the finale. To find it:
+1. Launch the app. On the welcome screens tap "Skip", then "I know how to play".
+2. On the main menu, scroll down: the "Full story · $1.99" card is the last item. Tap it.
+3. Tap "Unlock · $1.99" to open the App Store purchase sheet.
+It is also the first item in Settings (sliders icon, top-right of the main menu), with
+"Restore purchases" right below it. Game Center is optional.
 ```
 
 ### Texto promocional (máx. 170, se puede cambiar sin revisión)
